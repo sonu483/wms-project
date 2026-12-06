@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# Warehouse Management System Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React frontend for a Warehouse Management System with role-based dashboards, product catalog, checkout, inventory tracking, order tracking, stock movements, profile/settings, and SMS/WhatsApp order confirmation support.
 
-## Available Scripts
+## Completed Modules
 
-In the project directory, you can run:
+- Authentication: email/password login with server sessions, register with OTP, password reset, and role selection. Google sign-in is disabled until it can be verified by the backend.
+- Roles: Admin, Manager, Operator, and User permissions.
+- Dashboard: product/order/inventory summary, reports, notifications, low-stock alerts, and recent order widgets.
+- Products: add, edit, delete, catalog seeding, image upload, category filtering, cart, product details, and checkout.
+- Orders: staff order management, user order tracking, cancel/return/exchange requests, help requests, feedback, and manager approval/rejection.
+- Inventory: warehouse-wise stock, low-stock alerts, search, add/edit/delete, and live refresh.
+- Stock movement: incoming, outgoing, and transfer entry pages.
+- Users: admin user listing and delete access.
+- Notifications: order confirmation payload from frontend plus optional Twilio SMS/WhatsApp notification server.
+- Settings/Profile: local profile preferences, theme, language, and profile details.
 
-### `npm start`
+## Requirements
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js 18 or newer
+- npm
+- Backend API running on port `8080` by default
+- Optional notification server running on port `8081`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Environment Setup
 
-### `npm test`
+Copy `.env.example` to `.env` and change values when deploying:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```env
+REACT_APP_API_BASE_URL=http://localhost:8080/api
+REACT_APP_NOTIFICATION_API_URL=http://localhost:8081/api/notifications
+```
 
-### `npm run build`
+`REACT_APP_API_BASE_URL` controls all main backend calls. `REACT_APP_NOTIFICATION_API_URL` controls the fallback notification API.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The backend accepts credentialed session requests from the configured local frontend origins. Keep database and mail credentials in backend environment variables (`WMS_DB_PASSWORD`, `WMS_MAIL_USERNAME`, and `WMS_MAIL_PASSWORD`) or in the backend's ignored `application-local.properties` file; do not commit credentials.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run Frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```powershell
+npm install
+npm start
+```
 
-### `npm run eject`
+Open `http://localhost:3000`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Run Notification Server
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```powershell
+Copy-Item notification-server\.env.example notification-server\.env
+npm run notifications
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+By default the notification server uses `DRY_RUN=true`, so SMS/WhatsApp messages are logged without sending real messages. Add Twilio credentials in `notification-server/.env` and set `DRY_RUN=false` for real delivery.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Verify
 
-## Learn More
+```powershell
+npm test -- --watchAll=false
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Demo Login
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Admin: `admin@wms.com` / `admin@8757`
+- Manager: `manager@wms.com` / `manager@8757`
+- Operator: `operator@wms.com` / `operator@8757`
 
-### Code Splitting
+Regular users can register from the login page.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Backend Endpoints Used
 
-### Analyzing the Bundle Size
+- `POST /api/auth/login`
+- `POST /api/auth/register/send-otp`
+- `POST /api/auth/register/verify-otp`
+- `POST /api/auth/password-reset`
+- `/api/products`
+- `/api/orders`
+- `/api/inventory`
+- `/api/users`
+- `/api/warehouses`
+- `/api/stock-movements`
+- `/api/notifications/order-confirmation`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Final Submission Checklist
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Start backend on `8080`.
+- Start notification server on `8081` if SMS/WhatsApp demo is needed.
+- Run frontend on `3000`.
+- Test login/register, products, checkout, orders, inventory, and stock movement flows.
+- Run `npm run build`.
+- Initialize Git and commit the project before submission.
